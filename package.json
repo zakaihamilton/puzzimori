@@ -29,7 +29,7 @@
     "health:styles": "find src -type f -name '*.css' -print0 | xargs -0 biome lint"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "next": "16.5.1",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
@@ -46,7 +46,7 @@
     "dependency-cruiser": "18.4.0",
     "jsdom": "^26.1.0",
     "knip": "6.38.0",
-    "repnix": "^1.1.0",
+    "repnix": "^1.2.0",
     "typescript": "6.0.3",
     "vitest": "5.0.3"
   },
