@@ -35,13 +35,17 @@ describe("game transitions", () => {
     game = gameReducer(game, { type: "attempt", answer: String(puzzle.values.s0) });
     expect(game).toMatchObject({ step: 1, hintStage: 0, hintsUsed: 3 });
   });
-  it("counts completion once and retains game through language changes", () => {
-    let state = initial;
+  const solvePuzzle = (current: typeof initial) => {
+    let next = current;
     for (const id of puzzle.symbols)
-      state = modelReducer(state, {
+      next = modelReducer(next, {
         type: "game",
         action: { type: "attempt", answer: String(puzzle.values[id]) },
       });
+    return next;
+  };
+  it("counts completion once and retains game through language changes", () => {
+    let state = solvePuzzle(initial);
     expect(state).toMatchObject({ completed: 1, streak: 1 });
     state = modelReducer(state, { type: "game", action: { type: "attempt", answer: "1" } });
     expect(state.completed).toBe(1);
@@ -54,21 +58,13 @@ describe("game transitions", () => {
     let state = initial;
     for (let i = 0; i < 3; i++) {
       state = modelReducer(state, { type: "puzzle", puzzle });
-      for (const id of puzzle.symbols)
-        state = modelReducer(state, {
-          type: "game",
-          action: { type: "attempt", answer: String(puzzle.values[id]) },
-        });
+      state = solvePuzzle(state);
     }
     expect(state).toMatchObject({ completed: 3, streak: 3, difficulty: 1 });
     state = modelReducer(state, { type: "puzzle", puzzle });
     for (let i = 0; i < 2; i++)
       state = modelReducer(state, { type: "game", action: { type: "hint" } });
-    for (const id of puzzle.symbols)
-      state = modelReducer(state, {
-        type: "game",
-        action: { type: "attempt", answer: String(puzzle.values[id]) },
-      });
+    state = solvePuzzle(state);
     expect(state).toMatchObject({ completed: 4, streak: 0 });
   });
 });

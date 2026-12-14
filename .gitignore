@@ -8,3 +8,4 @@ test-results/
 .env*
 .vercel/
 .DS_Store
+.repnix/
