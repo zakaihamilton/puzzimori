@@ -1,7 +1,7 @@
 # Working on Puzzimori
 
 - Use Node.js 24 and pnpm 10.33.0. Install with `pnpm install --frozen-lockfile`.
-- Before changing Next.js behavior, read the version-matched documentation in `node_modules/next/dist/docs/`. This project uses the App Router and a client gameplay boundary.
+- This project uses the App Router and a client gameplay boundary.
 - Keep `src/engine` independent of React, Next.js, browser APIs, persistence, and localization. Expressions are data; never evaluate source strings.
 - Preserve the unique solution and sequential solvability invariants. Each newly introduced operation must occur in generated puzzles at that level.
 - Hints may reference only the current equation and correctly solved earlier symbols. Never display the target answer before the child solves it.
